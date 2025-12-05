@@ -555,6 +555,7 @@ GameObject:
   - component: {fileID: 577996289}
   - component: {fileID: 577996293}
   - component: {fileID: 577996294}
+  - component: {fileID: 577996295}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -758,6 +759,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   firePrefab: {fileID: 2578116197890833866, guid: c2ca52f7ec30e044a87f5cd885628273, type: 3}
   fireCooldown: 5
+--- !u!114 &577996295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577996286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56f86b10c33c25040bc0d1d9ac4f47e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 1000
+  healthBar: {fileID: 638512589}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1226,7 +1241,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ' 1000/1000
+  m_text: ' 870/1000
 
 '
   m_isRightToLeft: 0
