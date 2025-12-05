@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 87b8d87d470ac8f4e99bd78dffc4142b
+timeCreated: 1528966813
+licenseType: Store
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 123227
+  packageName: "FancyDoll \u2013 C014D: Dark Pig"
+  packageVersion: 1.0
+  assetPath: Assets/FD_C014D/ani/inspector/FD_EF002.controller
+  uploadId: 255767

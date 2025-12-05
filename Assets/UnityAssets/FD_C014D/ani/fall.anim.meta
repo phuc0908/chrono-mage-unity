@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 3382543cfd0cf5941ba8f675e83bd237
+timeCreated: 1528966578
+licenseType: Store
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 123227
+  packageName: "FancyDoll \u2013 C014D: Dark Pig"
+  packageVersion: 1.0
+  assetPath: Assets/FD_C014D/ani/fall.anim
+  uploadId: 255767

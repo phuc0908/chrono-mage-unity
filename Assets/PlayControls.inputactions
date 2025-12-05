@@ -1,0 +1,35 @@
+{
+    "version": 1,
+    "name": "PlayControls",
+    "maps": [
+        {
+            "name": "New action map",
+            "id": "ebd70456-32ec-42c3-a79a-673a018d7095",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "645cbe84-9c19-4b01-a53a-c0a4378275cb",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "fd895a7a-8ed1-4109-819e-4ced37d1a3ba",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
