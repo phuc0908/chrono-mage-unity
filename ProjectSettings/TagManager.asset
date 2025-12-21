@@ -10,11 +10,11 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ground
   - Water
   - UI
-  - 
-  - 
+  - enemy
+  - player
   - 
   - 
   - 
@@ -46,11 +46,17 @@ TagManager:
   - name: Ground
     uniqueID: 1948597457
     locked: 0
-  - name: Player
-    uniqueID: 374101195
-    locked: 0
   - name: Enemy
     uniqueID: 1730829251
+    locked: 0
+  - name: Decoration
+    uniqueID: 374101195
+    locked: 0
+  - name: Player
+    uniqueID: 1990615155
+    locked: 0
+  - name: effect
+    uniqueID: 696963359
     locked: 0
   m_RenderingLayers:
   - Default

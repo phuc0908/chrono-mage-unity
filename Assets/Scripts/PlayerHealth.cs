@@ -16,19 +16,34 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    void Update() 
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            TakeDamage(20);
-        }
-    }
+    // Debug damage input removed
+    void Update() { }
 
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
         if (currentHealth < 0)
             currentHealth = 0;
+
+        if (healthBar != null)
+        {
+            healthBar.UpdateHealthBar(currentHealth, maxHealth);
+        }
+
+        // Logic Game Over
+        if (currentHealth <= 0)
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.GameOver();
+            }
+        }
+    }
+    public void Heal(int amount)
+    {
+        currentHealth += amount;
+        if (currentHealth > maxHealth)
+            currentHealth = maxHealth;
 
         if (healthBar != null)
         {

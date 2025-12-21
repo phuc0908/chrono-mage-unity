@@ -6,8 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SenceTest.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/MainMenu.unity
+    guid: de78e5bcbdf6dc9449d5162da17b1e1b
+  - enabled: 1
+    path: Assets/Scenes/LevelSelect.unity
+    guid: 661b0c47b0aa3364fa1c2ac75f0584da
+  - enabled: 1
+    path: Assets/Scenes/Map1.unity
+    guid: 138a8ec1c7e29964db2b2ccaab1d4c93
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -13,5 +13,17 @@ public class FireEffect : MonoBehaviour
         Destroy(gameObject, length*2);
     }
 
-    
+    [SerializeField] private int damage = 50;
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            EnemyHealth enemy = other.GetComponent<EnemyHealth>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(damage);
+            }
+        }
+    }
 }
