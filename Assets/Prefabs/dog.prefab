@@ -294,6 +294,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 3
+  deathAnimationTime: 0.5
+  healthBar: {fileID: 0}
 --- !u!114 &2753585034389939820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -310,3 +312,6 @@ MonoBehaviour:
   patrolDistance: 4
   chaseRange: 3
   chaseSpeed: 3
+  attackRange: 1.5
+  canFly: 0
+  flipSpriteDirection: 0

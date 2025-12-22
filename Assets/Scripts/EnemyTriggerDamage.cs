@@ -12,7 +12,7 @@ public class EnemyTriggerDamage : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            playerInZone = other.GetComponent<PlayerHealth>();
+            playerInZone = other.GetComponentInParent<PlayerHealth>();
         }
     }
 

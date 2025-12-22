@@ -3,7 +3,7 @@ using TMPro; // Dùng TextMeshPro
 
 public class LevelTimer : MonoBehaviour
 {
-    [SerializeField] private float timeRemaining = 60f; // Thời gian đếm ngược (giây)
+    [SerializeField] private float timeRemaining = 60f;
     [SerializeField] private TextMeshProUGUI timerText;
 
     private bool timerIsRunning = false;

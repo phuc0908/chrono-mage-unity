@@ -9,11 +9,11 @@ public class EnemyMovement : MonoBehaviour
     [Header("Chase")]
     public float chaseRange = 5f;
     public float chaseSpeed = 3f;
-    public float attackRange = 1.5f; // Khoảng cách dừng lại để tấn công
-    public bool canFly = false; // Tick nếu enemy bay (đuổi theo cả chiều dọc)
+    public float attackRange = 1.5f;
+    public bool canFly = false;
 
     [Header("Sprite")]
-    public bool flipSpriteDirection = false; // Tick nếu sprite gốc quay ngược
+    public bool flipSpriteDirection = false;
 
     private Vector3 startPosition;
     private int moveDirection = 1;
@@ -80,13 +80,12 @@ public class EnemyMovement : MonoBehaviour
         else
             moveDirection = -1;
 
-        // Tính khoảng cách đến Player
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
 
-        // Nếu đã trong tầm tấn công → dừng lại
+        // Trong tầm tấn công → dừng lại
         if (distanceToPlayer <= attackRange)
         {
-            return; // Không di chuyển, chỉ đứng tấn công
+            return;
         }
 
         // Di chuyển về phía Player
@@ -98,7 +97,7 @@ public class EnemyMovement : MonoBehaviour
         }
         else
         {
-            // Đi bộ: chỉ đuổi theo chiều ngang
+            // Đi bộ:theo chiều ngang
             transform.Translate(Vector2.right * moveDirection * chaseSpeed * Time.deltaTime);
         }
     }

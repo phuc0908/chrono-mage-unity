@@ -3,26 +3,57 @@ using UnityEngine.SceneManagement;
 
 public class LevelExit : MonoBehaviour
 {
-    [Header("Settings")]
-    [Tooltip("Level sẽ được mở khóa sau khi qua màn này (Ví dụ: Đang ở Map 1 thì điền 2)")]
-    public int levelToUnlock = 2;
+    [Header("Boss Lock")]
+    [SerializeField] private EnemyHealth bossHealth;
+    public int levelToUnlock = 2; // Thêm lại dòng này
+    public string levelSelectSceneName = "LevelSelect"; // Thêm lại dòng này
+    private Animator anim;
+    private bool isOpened = false;
 
-    [Tooltip("Tên scene Level Select để quay về")]
-    public string levelSelectSceneName = "LevelSelect";
+    private void Start()
+    {
+        anim = GetComponent<Animator>();
+    }
+
+    private void Update()
+    {
+        // Nếu Boss đã chết và Checkpoint chưa mở -> Mở Checkpoint
+        if (!isOpened && bossHealth != null && bossHealth.IsDead)
+        {
+            OpenCheckpoint();
+        }
+    }
+
+    private void OpenCheckpoint()
+    {
+        isOpened = true;
+        if (anim != null)
+        {
+            anim.SetTrigger("open"); // Tên trigger animation mở của bạn
+        }
+        Debug.Log("Boss defeated! Checkpoint is now open.");
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Kiểm tra nếu là Player
         if (other.CompareTag("Player"))
         {
-            CompleteLevel();
+            // Chỉ cho qua màn nếu đã mở (Boss đã chết)
+            if (isOpened)
+            {
+                CompleteLevel();
+            }
+            else
+            {
+                Debug.Log("You must defeat the boss first!");
+            }
         }
     }
 
     private void CompleteLevel()
     {
         // Lưu tiến độ: Chỉ lưu nếu levelToUnlock lớn hơn mốc curent
-        // Tránh việc chơi lại Map 1 làm reset progress của Map 3
+
         int currentReached = PlayerPrefs.GetInt("LevelReached", 1);
         
         if (levelToUnlock > currentReached)

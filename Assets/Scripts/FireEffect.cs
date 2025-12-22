@@ -13,7 +13,7 @@ public class FireEffect : MonoBehaviour
         Destroy(gameObject, length*2);
     }
 
-    [SerializeField] private int damage = 50;
+    [SerializeField] private int damage = 20;
 
     void OnTriggerEnter2D(Collider2D other)
     {

@@ -5,14 +5,22 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private int maxHealth = 3;
     [SerializeField] private float deathAnimationTime = 0.5f;
 
+    [SerializeField] private HealthBar healthBar; // Kéo thanh máu riêng của Boss vào đây
+
     private int currentHealth;
     private bool isDead = false;
+    public bool IsDead => isDead; // Thêm dòng này
     private Animator animator;
 
     private void Start()
     {
         currentHealth = maxHealth;
         animator = GetComponent<Animator>();
+
+        if (healthBar != null)
+        {
+            healthBar.UpdateHealthBar(currentHealth, maxHealth);
+        }
     }
 
     public void TakeDamage(int damage)
@@ -22,6 +30,11 @@ public class EnemyHealth : MonoBehaviour
         currentHealth -= damage;
         if (currentHealth < 0)
             currentHealth = 0;
+
+        if (healthBar != null)
+        {
+            healthBar.UpdateHealthBar(currentHealth, maxHealth);
+        }
 
         if (currentHealth == 0)
         {
@@ -50,6 +63,9 @@ public class EnemyHealth : MonoBehaviour
         EnemyTriggerDamage damageZone = GetComponentInChildren<EnemyTriggerDamage>();
         if (damageZone != null)
             damageZone.gameObject.SetActive(false);
+
+        if (healthBar != null)
+            healthBar.gameObject.SetActive(false);
 
         Destroy(gameObject, deathAnimationTime);
     }

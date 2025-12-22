@@ -29,12 +29,8 @@ public class InputManager : MonoBehaviour
         // 1. Define Move (Vector2)
         MoveAction = new InputAction("Move", binding: "<Gamepad>/leftStick");
         MoveAction.AddCompositeBinding("2DVector")
-            .With("Up", "<Keyboard>/w")
-            .With("Down", "<Keyboard>/s")
             .With("Left", "<Keyboard>/a")
             .With("Right", "<Keyboard>/d")
-            .With("Up", "<Keyboard>/upArrow")
-            .With("Down", "<Keyboard>/downArrow")
             .With("Left", "<Keyboard>/leftArrow")
             .With("Right", "<Keyboard>/rightArrow");
 
@@ -71,7 +67,7 @@ public class InputManager : MonoBehaviour
         InputAction action = GetAction(actionName);
         if (action == null) return;
 
-        action.Disable(); // Must disable to rebind
+        action.Disable();
 
         var rebindOperation = action.PerformInteractiveRebinding(bindingIndex)
             .WithControlsExcluding("Mouse") // Avoid rebinding to mouse clicks accidentally
@@ -98,7 +94,6 @@ public class InputManager : MonoBehaviour
         if (name == "Attack") return AttackAction;
         if (name == "Skill") return SkillAction;
         if (name == "Teleport") return TeleportAction;
-        // Move is complex due to composite, usually we don't rebind 2D vector in simple UI
         return null;
     }
 

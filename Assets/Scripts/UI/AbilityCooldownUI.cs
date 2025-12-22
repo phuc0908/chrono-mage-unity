@@ -14,7 +14,7 @@ public class AbilityCooldownUI : MonoBehaviour
     {
         if (cooldownFill != null)
         {
-            cooldownFill.fillAmount = 0; // Ban đầu không có cooldown
+            cooldownFill.fillAmount = 0;
         }
     }
 

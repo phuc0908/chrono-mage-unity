@@ -7,10 +7,10 @@ public class PlayerAttack : MonoBehaviour
     private PlayerController playerController;
 
     public GameObject firePrefab;
-    public GameObject hitbox; // Kéo hitbox empty vào đây
+    public GameObject hitbox;
 
     public float fireCooldown = 5f;
-    public float hitboxActiveTime = 0.2f; // Thời gian hitbox bật (giây)
+    public float hitboxActiveTime = 0.2f;
 
     [Header("UI")]
     public AbilityCooldownUI fireCooldownUI;
